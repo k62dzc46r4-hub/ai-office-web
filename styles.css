@@ -461,6 +461,13 @@ textarea::placeholder { color: #a3a3ad; }
   .seg-mini .seg-btn { padding: 8px 9px; }
   .send-btn { padding: 0 13px; font-size: 13.5px; }
   .desk-q { font-size: 13.5px; }
+
+  /* 좁은 화면: 회의 입력창은 3줄로 (글상자 전체 폭 → 대상/보내기) */
+  .room-composer .composer-row { flex-wrap: wrap; }
+  .room-composer .composer-row textarea { flex: 1 1 100%; order: 1; }
+  .room-composer .composer-row .seg-mini { order: 2; }
+  .room-composer .composer-row .send-btn { order: 3; margin-left: auto; }
+  .status-line { font-size: 11.5px; }
 }
 
 @media (max-width: 360px) {
