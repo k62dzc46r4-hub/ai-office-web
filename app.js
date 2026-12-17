@@ -72,6 +72,7 @@
   }
 
   function savePrefs() {
+    if (state.preview) return; // 미리보기는 여러 프레임이 sessionStorage를 공유하므로 저장하지 않음
     try {
       sessionStorage.setItem(
         PREFS_KEY,
@@ -89,6 +90,7 @@
   }
 
   function loadPrefs() {
+    if (state.preview) return;
     try {
       const raw = sessionStorage.getItem(PREFS_KEY);
       if (!raw) return;
@@ -795,15 +797,17 @@
   }
 
   async function boot() {
+    const params = new URLSearchParams(location.search);
+    if (params.get('preview') === '1') state.preview = true;
+
     loadPrefs();
     wire();
-    syncModeUi();
 
-    const params = new URLSearchParams(location.search);
     const requestedTab = params.get('tab');
     if (requestedTab === 'room' || requestedTab === 'desk') state.tab = requestedTab;
-    if (params.get('preview') === '1') {
-      state.preview = true;
+    syncModeUi();
+
+    if (state.preview) {
       state.email = '미리보기';
       state.token = 'preview';
       loadPreviewFixtures();
