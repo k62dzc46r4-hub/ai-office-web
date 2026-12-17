@@ -800,6 +800,8 @@
     syncModeUi();
 
     const params = new URLSearchParams(location.search);
+    const requestedTab = params.get('tab');
+    if (requestedTab === 'room' || requestedTab === 'desk') state.tab = requestedTab;
     if (params.get('preview') === '1') {
       state.preview = true;
       state.email = '미리보기';
