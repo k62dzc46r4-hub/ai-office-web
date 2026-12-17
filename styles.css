@@ -469,6 +469,9 @@ textarea::placeholder { color: #a3a3ad; }
   .room-composer .composer-row .seg-mini { order: 2; }
   .room-composer .composer-row .send-btn { order: 3; margin-left: auto; }
   .status-line { font-size: 11.5px; }
+  .composer { padding: 7px; gap: 6px; }
+  .room-composer { gap: 6px; }
+  textarea { padding: 9px 11px; font-size: 14px; }
 }
 
 @media (max-width: 360px) {

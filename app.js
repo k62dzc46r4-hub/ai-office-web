@@ -369,11 +369,7 @@
       thread.append(deskCard(item));
     });
 
-    setStatus(
-      pending.length
-        ? `⏳ 답변을 기다리는 중 ${pending.length}건 · ${POLL_DESK_MS / 1000}초마다 새로 확인해요`
-        : `✅ 모두 답변받았어요 · ${POLL_DESK_MS / 1000}초마다 새로 확인해요`
-    );
+    setStatus(pending.length ? `⏳ 답변 기다리는 중 ${pending.length}건` : '✅ 모두 답변받았어요');
 
     /* 화면에 뜬 완료 항목은 즉시 ack */
     const needAck = items
@@ -472,7 +468,7 @@
 
     if (!rows.length) {
       thread.append(emptyBlock('아직 대화가 없어요.\n💬 1회 질문으로 한 번 묻거나 🤝 자동 회의를 켜 보세요.'));
-      setStatus('28초마다 새 대화를 확인해요.');
+      setStatus('💬 1회 질문 또는 🤝 자동 회의');
       return;
     }
 
@@ -490,23 +486,20 @@
   function updateRoomStatus() {
     const items = sortedFeed();
     if (!items.length) {
-      setStatus('28초마다 새 대화를 확인해요.');
+      setStatus('💬 1회 질문 또는 🤝 자동 회의');
       return;
     }
     const last = items[items.length - 1];
     if (last.status === 'pending') {
       const isMeeting = Boolean(last.meeting_id);
       if (isMeeting) {
-        const next = speakerName(last.source);
-        setStatus(
-          `🤝 회의 ${last.turn_index}/${last.max_turns} · ${roleFor(last.turn_index)} — ${next} 다음 답변을 기다려요`
-        );
+        setStatus(`🤝 회의 ${last.turn_index}/${last.max_turns} · 다음 답변을 기다려요`);
       } else {
-        setStatus(`💬 ${speakerName(last.source)} 다음 답변을 기다려요`);
+        setStatus('💬 다음 답변을 기다려요');
       }
       return;
     }
-    setStatus(`✅ 최신 상태예요 · ${POLL_ROOM_MS / 1000}초마다 새로 확인해요`);
+    setStatus('✅ 최신 상태예요 · 28초마다 새로 확인');
   }
 
   /* ───────────────────────── 보내기 ───────────────────────── */
@@ -712,7 +705,7 @@
 
     const input = $('roomInput');
     if (state.mode === 'meeting') {
-      input.placeholder = `회의 주제를 적어 주세요 · ${state.turns}턴 자동 회의 (메타 뮤즈 → 피클 AI → … 마무리)`;
+      input.placeholder = `회의 주제를 적어 주세요 · ${state.turns}턴`;
     } else {
       input.placeholder =
         state.roomTarget === 'pickle' ? '피클 AI에게 한 번 물어보세요' : '메타 뮤즈에게 한 번 물어보세요';
