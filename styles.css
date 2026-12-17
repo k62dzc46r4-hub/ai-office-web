@@ -168,7 +168,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 .room-head { min-height: 30px; }
 
@@ -178,8 +178,9 @@ body {
   line-height: 1.4;
   flex: 1 1 auto;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
-.room-tools { display: flex; gap: 6px; }
+.room-tools { display: flex; gap: 6px; flex: 0 0 auto; }
 .room-tools .ghost-btn {
   border-color: var(--line);
   color: var(--ink-soft);
