@@ -4,7 +4,7 @@
    ───────────────────────────────────────────────────────────── */
 window.AI_OFFICE_CONFIG = {
   // Render 배포 후 나온 주소 (끝에 / 없이)
-  relayUrl: "",
+  relayUrl: "https://ai-office-relay-8syi.onrender.com",
   // Google Cloud OAuth "웹 애플리케이션" 클라이언트 ID
-  googleClientId: "",
+  googleClientId: "604903839933-09s69pdp2kovdrcsrjkhnk5uuts1g7ip.apps.googleusercontent.com",
 };
